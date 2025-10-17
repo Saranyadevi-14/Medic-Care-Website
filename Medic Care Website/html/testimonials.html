@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials</title>
+  <link rel="stylesheet" href="css/header.css">
+<style>
+.patients-section {
+  width: 100%;
+  padding: 30px 0 60px 0;
+  background: #fafbfc;
+}
+
+.patients-title {
+  text-align: center;
+  font-size: 2.7rem;
+  font-weight: 800;
+  margin-bottom: 36px;
+  letter-spacing: -1px;
+}
+
+.patients-slider {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 460px;
+}
+
+/* Arrow styles */
+.slider-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.11);
+  font-size: 2rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.13s;
+  z-index: 2;
+  margin: 0 13px;
+}
+.slider-arrow:hover {
+  background: #eff5fa;
+  color: #155fd0;
+}
+
+.slider-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 900px;
+  min-height: 350px;
+  position: relative;
+  gap: 70px;
+}
+
+/* Review card base */
+.review-card {
+  background: #111;
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 54px 0 rgba(32,40,60,0.13);
+  width: 570px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+  padding: 36px 38px 24px 38px;
+  position: relative;
+  transition: all 0.36s cubic-bezier(.44,.25,.16,.96);
+}
+
+/* Darker, readable, less faded preview cards */
+.review-card.preview {
+  background: white;
+  color: #222;
+  box-shadow: none;
+  opacity: 0.60;
+  transform: scale(0.75);
+  z-index: 0;
+  pointer-events: none;
+  padding: 36px 38px 24px 38px;
+}
+
+/* Review stars */
+.review-stars {
+  font-size: 1.5rem;
+  margin-bottom: 11px;
+  color: #f5ef44;
+  letter-spacing: 1.7px;
+  width: 100%;
+}
+.review-card.preview .review-stars { color:#ccc; }
+
+.review-title {
+  color: #3586f9;
+  font-size: 1.38rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  letter-spacing:0.5px;
+}
+.review-card.preview .review-title { color: #73aefa; font-weight: 600; }
+
+.review-text {
+  font-size: 1.18rem;
+  color: #fff;
+  margin-bottom: 19px;
+  line-height: 1.7;
+  width: 100%;
+}
+.review-card.preview .review-text { color: #d6d6d6; }
+
+/* Profile */
+.review-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 25px;
+}
+.profile-img {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 17px rgba(156,174,192,.13);
+  border: 2px solid #fff;
+}
+.profile-name {
+  font-size: 1.26rem;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 7px;
+}
+.review-card.preview .profile-name { color:#e9e9e9; font-size:1.09rem;}
+.profile-status {
+  font-size: 1.09rem;
+  color: #aeb2b7;
+}
+.review-card.preview .profile-status { color:#d3d3d3; }
+
+@media (max-width: 992px) {
+  .patients-title {
+    font-size: 2.2rem;
+    margin-bottom: 28px;
+  }
+
+  .patients-slider {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .slider-track {
+    width: 90%;
+    gap: 40px;
+  }
+
+  .review-card {
+    width: 90%;
+    min-height: 300px;
+    padding: 28px 26px;
+  }
+
+  .review-card.preview {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+
+  .slider-arrow {
+    width: 45px;
+    height: 45px;
+    font-size: 1.6rem;
+    margin: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .patients-title {
+    font-size: 1.9rem;
+    margin-bottom: 24px;
+  }
+
+  .slider-track {
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .review-card,
+  .review-card.preview {
+    width: 92%;
+    min-height: auto;
+    padding: 20px 18px;
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .review-stars {
+    font-size: 1.2rem;
+  }
+
+  .review-title {
+    font-size: 1.15rem;
+  }
+
+  .review-text {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .profile-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .profile-name {
+    font-size: 1.1rem;
+  }
+
+  .profile-status {
+    font-size: 0.95rem;
+  }
+
+  .slider-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+    position: static;
+  }
+}
+</style>
+</head>
+<body>
+  <nav>
+    <div class="top-row">
+      <div class="logo">
+        Medic Care
+        <span>Health Specialist</span>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="testimonials.html" class="active">Testimonials</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+    </div>
+  </section>
+    <section class="patients-section">
+  <h2 class="patients-title">Our Patients</h2>
+  <div class="patients-slider">
+    <span class="slider-arrow slider-arrow-left" id="slider-prev">&#8592;</span>
+    <div class="slider-track" id="slider-track">
+      <!-- Reviews will be injected here by JS -->
+    </div>
+    <span class="slider-arrow slider-arrow-right" id="slider-next">&#8594;</span>
+  </div>
+</section>
+<footer class="medic-footer">
+  <div class="footer-content">
+    <div class="footer-col logo-col">
+      <div class="footer-logo">
+        
+      <div class="logo">
+        Medic Care
+        <span>Health Specialist</span>
+      </div>
+      </div>
+    </div>
+    <div class="footer-col links-col">
+      <h3 class="footer-links-title">Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Doctors</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col contact-col">
+      <h3 class="footer-links-title">Contact</h3>
+      <div class="footer-contact-row">
+        <span class="footer-ico">&#128222;</span>
+        <span>+91 98765 43210</span>
+      </div>
+      <div class="footer-contact-row">
+        <span class="footer-ico">&#9993;</span>
+        <span>contact@mediccare.in</span>
+      </div>
+      <div class="footer-socials">
+        <a href="#" title="YouTube" aria-label="YouTube">
+          <svg width="25" height="25" fill="#e35454" viewBox="0 0 24 24"><path d="M21,8.5c0,0-0.2-1.4-1-2C19.2,5.7,18,5.6,17.5,5.6C15.1,5.5,12,5.5,12,5.5h0c0,0-3.1,0-5.5,0.1c-0.6,0-1.8,0.1-2.5,0.9c-0.8,0.6-1,2-1,2S3,10.5,3,12.5v1c0,2,0.2,4,0.2,4s0.2,1.4,1,2c0.7,0.8,1.6,1,2,1.1c1.6,0.2,6.8,0.2,6.8,0.2s3.1,0,5.5-0.1c0.6,0,1.8-0.1,2.5-0.9c0.8-0.6,1-2,1-2s0.2-2,0.2-4v-1C21,10.5,21,8.5,21,8.5z M9.8,15.2V8.8l6.4,3.2L9.8,15.2z"/></svg>
+        </a>
+            <a href="#" class="footer-icon" aria-label="Facebook">
+        <svg height="27" width="27" fill="#75798a" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 0 12 22a10 10 0 0 0 10-10zm-8.7 0H14v-2h-1.3V8.4c0-.5.2-.8.8-.8H14V6.3c-.4 0-1.2-.1-2.3-.1-2.4 0-3.3 1.3-3.3 3.1V10H7v2h1.4V16H11v-4h1.3z"/></svg>
+      </a>
+      <a href="#" class="footer-icon" aria-label="Twitter">
+        <svg height="27" width="27" fill="#75798a" viewBox="0 0 24 24"><path d="M21.5,7.2c-0.5,0.2-1,0.4-1.6,0.5c0.6-0.4,1-0.9,1.3-1.6c-0.5,0.3-1,0.5-1.6,0.6c-0.5-0.5-1.1-0.8-1.8-0.8 c-1.4,0-2.6,1.2-2.6,2.7c0,0.2,0,0.3,0,0.4c-2.1-0.1-4-1.2-5.2-2.9c-0.2,0.4-0.3,0.8-0.3,1.2c0,0.9,0.4,1.6,1.1,2.1 c-0.4,0-0.7-0.1-1-0.3v0c0,1.3,0.9,2.3,2.1,2.5c-0.2,0-0.4,0.1-0.7,0.1c-0.1,0-0.2,0-0.3,0c0.2,0.8,1,1.3,1.8,1.3 c-0.7,0.6-1.6,0.9-2.6,0.9c-0.2,0-0.4,0-0.6-0.1c0.9,0.6,2,1,3.2,1c3.8,0,5.8-3.2,5.8-6c0-0.1,0-0.2,0-0.3 c0.4-0.3,0.9-0.8,1.2-1.3L21.5,7.2z"/></svg>
+      </a>
+        <a href="#" title="Instagram" aria-label="Instagram">
+          <svg width="25" height="25" fill="#ea99c4" viewBox="0 0 24 24"><path d="M7.5,2h9A5.5,5.5,0,0,1,22,7.5v9A5.5,5.5,0,0,1,16.5,22h-9A5.5,5.5,0,0,1,2,16.5v-9A5.5,5.5,0,0,1,7.5,2ZM12,7.1A4.9,4.9,0,1,0,16.9,12,4.9,4.9,0,0,0,12,7.1Zm0,8A3.1,3.1,0,1,1,15.1,12,3.1,3.1,0,0,1,12,15.1Zm5.4-8.6a1.2,1.2,0,1,1-1.2-1.2A1.2,1.2,0,0,1,17.4,6.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Medic Care</span>
+    <span>Design: TemplateMo</span>
+  </div>
+</footer>
+<script>
+  const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+</script>
+<script src="js/testimonial.js"></script>
+</body>
+</html>

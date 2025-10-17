@@ -1,0 +1,127 @@
+.profile-section {
+  width: 100%;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 40px 2vw 0 2vw;
+  max-width: 1550px;
+  margin: 0 auto;
+}
+
+.profile-left {
+  flex: 1 1 56%;
+  min-width: 320px;
+}
+
+.profile-left h1 {
+  font-size: 2.7rem;
+  font-weight: 800;
+  color: #181818;
+  margin-bottom: 18px;
+}
+
+.profile-left p {
+  font-size: 1.24rem;
+  color: #75798a;
+  margin-bottom: 16px;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+.profile-right {
+  flex: 1 1 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 280px;
+}
+
+.profile-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 310px;
+  height: 310px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 8px 54px 0 rgba(32, 40, 60, 0.15);
+  text-align: center;
+}
+
+.profile-years {
+  font-size: 5.3rem;
+  font-weight: 700;
+  color: #2993ee;
+  margin-bottom: -18px;
+}
+
+.profile-label {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #75798a;
+  margin-left: 5px;
+}
+
+.profile-label-sub {
+  font-size: 1.38rem;
+  color: #75798a;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width:900px) {
+  .profile-wrapper { flex-direction: column; }
+  .profile-right { margin-top: 40px; }
+  .profile-circle { width: 220px; height: 220px; }
+  .profile-years { font-size: 3.2rem; }
+}
+.medical-gallery {
+  width: 100%;
+  background: #f7f8fa;
+  padding: 0;
+  margin: 0;
+}
+
+.gallery-row {
+  display: flex;
+  gap: 3vw;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 0 0 0;
+}
+
+.gallery-col {
+  flex: 1 1 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-col img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width:900px) {
+  .gallery-row {
+    flex-direction: column;
+    gap: 28px;
+    padding: 0;
+  }
+  .gallery-col img {
+    height: 220px;
+  }
+}
